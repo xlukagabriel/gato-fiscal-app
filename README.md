@@ -30,6 +30,8 @@ Foi o Play Protect, a proteção da Play Store, que barra apps de fora da loja q
 4. Abra o Gato-Fiscal.apk de novo e instale.
 5. **Volte lá e ligue o Play Protect outra vez.** Ele protege o resto do celular.
 
+Se você tem um computador com Windows, há outro caminho: o [programa pronto](#b-no-windows-use-o-programa-pronto) instala pelo cabo e já deixa tudo configurado.
+
 ### 4. Ligue o gato
 
 1. Abra o Gato Fiscal e permita as notificações.
@@ -71,9 +73,9 @@ Alguns bancos não abrem com um serviço de Acessibilidade ligado. Por isso o ga
 
 ## Opcional: fazer o gato voltar sozinho
 
-Faça esta parte se você usa app de banco ou se o celular costuma fechar o gato, o que é comum em Xiaomi. O gato se desliga quando um banco abre, e o Android só deixa um app se religar sozinho com uma permissão dada pelo computador. É uma vez só, e não precisa saber programar: é copiar e colar.
+Faça esta parte se você usa app de banco ou se o celular costuma fechar o gato, o que é comum em Xiaomi. O gato se desliga quando um banco abre, e o Android só deixa um app se religar sozinho com uma permissão dada pelo computador. É uma vez só, e no Windows um programa pronto faz quase tudo.
 
-Você vai precisar de um computador e do cabo USB do celular. O Gato Fiscal já deve estar instalado. O mesmo tutorial está dentro do app, em **Tutorial do computador**.
+Você vai precisar de um computador e do cabo USB do celular.
 
 ### A. Prepare o celular
 
@@ -81,9 +83,23 @@ Você vai precisar de um computador e do cabo USB do celular. O Gato Fiscal já 
 2. Toque **7 vezes** no número da versão, até aparecer o aviso de que você virou desenvolvedor. Na Samsung ele se chama "Número de compilação" e fica em "Informações do software". No Xiaomi, é a versão do HyperOS ou da MIUI.
 3. Volte às Configurações e procure por **Opções do desenvolvedor**. No Xiaomi, ficam em "Configurações adicionais".
 4. Ligue **Depuração USB**.
-5. **Só no Xiaomi, Redmi e Poco:** ligue também **Depuração USB (Configurações de segurança)**. Ela pede chip no celular e conta Mi conectada.
+5. **Só no Xiaomi, Redmi e Poco:** ligue também **Instalar via USB** e **Depuração USB (Configurações de segurança)**. Elas pedem chip no celular e conta Mi conectada.
 
-### B. Prepare o computador
+### B. No Windows: use o programa pronto
+
+Ele instala o Gato Fiscal, dá todas as permissões e liga o gato na Acessibilidade. Instalando por aqui, em geral não é preciso mexer no Play Protect.
+
+1. No computador, **[baixe o programa](https://github.com/xlukagabriel/gato-fiscal-app/raw/main/Gato-Fiscal-computador.zip)**.
+2. Abra o arquivo zip baixado e dê dois cliques em **Preparar o celular**.
+3. O Windows desconfia de programas baixados da internet. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e em **Executar assim mesmo**. Se aparecer um aviso de segurança, clique em **Executar**.
+4. Ligue o celular ao computador pelo cabo, com a tela acesa, e siga o que a janela preta pedir. Quando o celular perguntar se permite a depuração USB, toque em **Permitir**.
+5. No fim, faça no celular o que a janela disser que falta: desligar a Depuração USB e, no Xiaomi, ligar o início automático e pôr o cadeado.
+
+O programa é um texto simples: para ver o que ele faz, clique nele com o botão direito e escolha Editar. Ele baixa o adb do site do Google e o apaga no fim.
+
+**Funcionou? Acabou aqui.** O resto é o mesmo caminho feito à mão, para quem usa Mac ou Linux ou prefere não rodar o programa. O tutorial dentro do app também ensina à mão.
+
+### À mão, passo 1: prepare o computador
 
 1. Abra a página [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools), do Google, e baixe a versão do seu sistema (Windows, Mac ou Linux).
 2. Extraia o arquivo zip. Vai surgir uma pasta chamada **platform-tools**.
@@ -91,7 +107,7 @@ Você vai precisar de um computador e do cabo USB do celular. O Gato Fiscal já 
 4. **No Windows:** abra a pasta platform-tools, clique na barra de endereço no alto da janela, digite `cmd` e dê Enter. Abre uma janela preta, e é nela que você cola os comandos.
 5. **No Mac e no Linux:** abra o terminal nessa pasta e escreva `./adb` no lugar de `adb` em todos os comandos.
 
-### C. Conecte os dois
+### À mão, passo 2: conecte os dois
 
 Cole este comando na janela preta e dê Enter:
 
@@ -101,7 +117,7 @@ adb devices
 
 O celular vai perguntar se permite a depuração USB. Toque em **Permitir**. Rode o mesmo comando de novo: deve aparecer um código seguido da palavra `device`.
 
-### D. Rode os comandos
+### À mão, passo 3: rode os comandos
 
 Um por vez, na ordem: copie, cole, dê Enter e só então passe ao próximo. Aqui no GitHub, cada comando tem um botão de copiar no canto. **Se não aparecer mensagem nenhuma, deu certo.**
 
@@ -141,7 +157,7 @@ adb -d shell am set-standby-bucket br.gatofiscal active
 adb -d shell appops set br.gatofiscal GET_USAGE_STATS allow
 ```
 
-### E. Termine no celular
+### À mão, passo 4: termine no celular
 
 1. Abra o Gato Fiscal e confira se **Religar sozinho** ficou com ✓.
 2. **Desligue a Depuração USB** nas Opções do desenvolvedor. As permissões continuam valendo, e alguns bancos reclamam dela.
@@ -153,7 +169,7 @@ Atualizar o app mantém tudo isso. Desinstalar apaga, e aí é preciso repetir o
 
 | O que apareceu | O que fazer |
 |---|---|
-| `adb não é reconhecido` | A janela preta não está aberta na pasta platform-tools. Refaça o passo B4. |
+| `adb não é reconhecido` | A janela preta não está aberta na pasta platform-tools. Refaça o item 4 do passo 1. |
 | `unauthorized` | Desbloqueie o celular e toque em Permitir. |
 | `no devices found` | Troque o cabo ou a porta USB. Alguns cabos só carregam. |
 | `more than one device` | Há mais de um aparelho no cabo. Deixe só o celular. |
