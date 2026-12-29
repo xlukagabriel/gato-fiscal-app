@@ -5,7 +5,7 @@ App Android em que um gato gordo aparece na tela e fecha o TikTok, o Instagram, 
 ![Os quatro gatos e as cinco animações](previa.png)
 
 <p align="center">
-  <a href="https://github.com/xlukagabriel/gato-fiscal-app/releases/latest/download/Gato-Fiscal.apk"><img src="baixar.png" alt="Baixar o Gato Fiscal" width="320"></a>
+  <a href="https://github.com/xlukagabriel/gato-fiscal-app/raw/main/Gato-Fiscal.apk"><img src="baixar.png" alt="Baixar o Gato Fiscal" width="320"></a>
 </p>
 
 Toque no botão laranja **pelo celular**. O arquivo baixa direto, sem conta no GitHub e sem procurar nada nesta página. É grátis, serve para Android 8 ou mais novo e não existe para iPhone.
