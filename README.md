@@ -40,7 +40,7 @@ Se você tem um computador com Windows, há outro caminho: o [programa pronto](#
 
 ### 5. Termine a configuração
 
-No card **Configuração**, dentro do app, toque no botão de cada item marcado com ○ até ele virar ✓. O item "Religar sozinho" é opcional e depende do computador, como explicado [mais abaixo](#opcional-fazer-o-gato-voltar-sozinho).
+No card **Configuração**, dentro do app, toque no botão de cada item marcado com ○ até ele virar ✓. O item "Religar sozinho" é opcional e pede uma preparação à parte, no computador ou no próprio celular, explicada [mais abaixo](#opcional-fazer-o-gato-voltar-sozinho).
 
 Para conferir, toque em **Chamar um gato**. Se o gato apareceu, está pronto.
 
@@ -61,7 +61,7 @@ O app usa a permissão de Acessibilidade, que é poderosa: é com ela que ele sa
 
 ## Apps de banco
 
-Alguns bancos não abrem com um serviço de Acessibilidade ligado. Por isso o gato cochila quando um deles abre. Para ele voltar sozinho depois, faça a [parte do computador](#opcional-fazer-o-gato-voltar-sozinho). Sem ela, é preciso religá-lo na mão.
+Alguns bancos não abrem com um serviço de Acessibilidade ligado. Por isso o gato cochila quando um deles abre. Para ele voltar sozinho depois, faça a [parte opcional](#opcional-fazer-o-gato-voltar-sozinho). Sem ela, é preciso religá-lo na mão.
 
 ## Dúvidas comuns
 
@@ -73,9 +73,11 @@ Alguns bancos não abrem com um serviço de Acessibilidade ligado. Por isso o ga
 
 ## Opcional: fazer o gato voltar sozinho
 
-Faça esta parte se você usa app de banco ou se o celular costuma fechar o gato, o que é comum em Xiaomi. O gato se desliga quando um banco abre, e o Android só deixa um app se religar sozinho com uma permissão dada pelo computador. É uma vez só, e no Windows um programa pronto faz quase tudo.
+Faça esta parte se você usa app de banco ou se o celular costuma fechar o gato, o que é comum em Xiaomi. O gato se desliga quando um banco abre, e o Android só deixa um app se religar sozinho com uma permissão que não aparece nas Configurações. É uma vez só. Comece pela parte A e escolha **um** dos caminhos:
 
-Você vai precisar de um computador e do cabo USB do celular.
+- **Tem Windows e um cabo USB?** Use o [programa pronto](#b-no-windows-use-o-programa-pronto). É o mais fácil.
+- **Não tem computador?** Faça [só pelo celular](#c-sem-computador-só-pelo-celular). Precisa de Android 11 ou mais novo e de Wi-Fi.
+- **Usa Mac ou Linux?** Vá para o [caminho à mão](#à-mão-passo-1-prepare-o-computador).
 
 ### A. Prepare o celular
 
@@ -97,7 +99,48 @@ Ele instala o Gato Fiscal, dá todas as permissões e liga o gato na Acessibilid
 
 O programa é um texto simples: para ver o que ele faz, clique nele com o botão direito e escolha Editar. Ele baixa o adb do site do Google e o apaga no fim.
 
-**Funcionou? Acabou aqui.** O resto é o mesmo caminho feito à mão, para quem usa Mac ou Linux ou prefere não rodar o programa. O tutorial dentro do app também ensina à mão.
+**Funcionou? Acabou aqui.** O tutorial dentro do app ensina o mesmo caminho feito à mão.
+
+### C. Sem computador: só pelo celular
+
+Um app gratuito e de código aberto, o **aShell You**, faz o papel do computador: ele se liga ao próprio celular pelo Wi-Fi e roda os comandos. O Gato Fiscal já precisa estar instalado, e o celular conectado a uma rede Wi-Fi de confiança, como a de casa.
+
+**Instale e abra o aShell You**
+
+1. Abra a [página do aShell You na F-Droid](https://f-droid.org/packages/in.hridayan.ashell/), uma loja de apps livres, desça até a versão mais recente e toque em **Download APK**. Não é preciso instalar a loja. Instale o arquivo como fez com o gato.
+2. Abra o app, toque em **Continuar**, aceite o aviso e toque em **Iniciar**.
+
+**Ligue o app ao celular**
+
+Leia os passos até o fim antes de começar, porque a busca dura só 2 minutos.
+
+3. Na tela inicial, desça até **ADB via Wi-Fi**. Toque em **Parear** e em **Parear este dispositivo**.
+4. Toque em **Opções do desenvolvedor**. Se ele pedir para mostrar notificações, conceda, volte e toque de novo.
+5. Na tela que abriu, ache **Depuração por Wi-Fi** e toque no nome, não na chavinha ao lado. Ligue a opção e permita nesta rede.
+6. Toque em **Parear o dispositivo com um código de pareamento**. Aparece um código de 6 números. **Deixe essa janela aberta** e decore o código.
+7. Puxe a barra de notificações. No aviso do aShell You, "Serviço de pareamento encontrado!", toque em **Entrar**, digite o código e envie.
+
+Se o aviso não aparecer ou o tempo acabar, volte ao aShell You e repita a partir do item 4.
+
+**Rode o comando**
+
+8. Volte à tela inicial do aShell You e, em **ADB via Wi-Fi**, toque em **Iniciar**. Escolha o aparelho marcado como **Este dispositivo**. Se ele estiver desconectado, toque em **Reconectar**.
+9. Copie a linha abaixo inteira, pelo botão no canto dela. No aShell You, toque em **Colar** e na seta de enviar.
+
+```
+P=br.gatofiscal; dumpsys deviceidle whitelist +$P; cmd appops set $P RUN_ANY_IN_BACKGROUND allow; cmd appops set $P RUN_IN_BACKGROUND allow; am set-standby-bucket $P active; appops set $P GET_USAGE_STATS allow; pm grant $P android.permission.WRITE_SECURE_SETTINGS && echo PRONTO
+```
+
+Se a última linha da resposta for **PRONTO**, deu certo. Se aparecer um erro no lugar, veja a [tabela no fim da página](#se-der-erro).
+
+**Termine**
+
+10. Abra o Gato Fiscal e confira se **Religar sozinho** ficou com ✓. Se o gato ainda não estiver ligado na Acessibilidade, ligue agora.
+11. Nas Opções do desenvolvedor, **desligue a Depuração por Wi-Fi e a Depuração USB**. As permissões continuam valendo.
+12. Se quiser, desinstale o aShell You.
+13. **Só no Xiaomi, Redmi e Poco:** ligue o **início automático** do Gato Fiscal e ponha o **cadeado** nele, na tela de apps recentes.
+
+Este caminho foi testado do começo ao fim num Android 14 simulado, e ainda não num Xiaomi nem em outro celular de verdade. Os nomes dos botões podem mudar um pouco conforme a marca.
 
 ### À mão, passo 1: prepare o computador
 
@@ -173,5 +216,6 @@ Atualizar o app mantém tudo isso. Desinstalar apaga, e aí é preciso repetir o
 | `unauthorized` | Desbloqueie o celular e toque em Permitir. |
 | `no devices found` | Troque o cabo ou a porta USB. Alguns cabos só carregam. |
 | `more than one device` | Há mais de um aparelho no cabo. Deixe só o celular. |
+| O campo do código não aparece na notificação (Xiaomi) | Nas Configurações, em Notificações, mude o estilo para "Android" e pareie de novo. |
 | `Unknown package` | O Gato Fiscal não está instalado neste celular. |
 | `SecurityException` | No Xiaomi, falta a "Depuração USB (Configurações de segurança)". Em outras marcas, procure nas Opções do desenvolvedor "Desativar monitoramento de permissões" e ligue. |
