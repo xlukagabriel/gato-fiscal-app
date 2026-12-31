@@ -12,7 +12,7 @@ Toque no botão laranja **pelo celular**. O arquivo baixa direto, sem conta no G
 
 ## Instalar, passo a passo
 
-**Prefere ver? [▶ Assista ao vídeo da instalação](https://github.com/xlukagabriel/gato-fiscal-app/blob/main/videos/instalar.mp4)** (4 minutos, com narração e legendas). As telas mudam um pouco conforme a marca do celular.
+**Prefere ver? [▶ Assista ao vídeo da instalação](https://github.com/xlukagabriel/gato-fiscal-app/raw/main/videos/instalar.mp4)** (4 minutos, 10 MB, com narração e legendas). O arquivo baixa, e é só tocar nele para abrir. As telas mudam um pouco conforme a marca do celular.
 
 ### 1. Baixe
 
@@ -105,7 +105,7 @@ O programa é um texto simples: para ver o que ele faz, clique nele com o botão
 
 ### C. Sem computador: só pelo celular
 
-**[▶ Assista ao vídeo desta parte](https://github.com/xlukagabriel/gato-fiscal-app/blob/main/videos/sem-computador.mp4)** (2 minutos e meio, com narração e legendas).
+**[▶ Assista ao vídeo desta parte](https://github.com/xlukagabriel/gato-fiscal-app/raw/main/videos/sem-computador.mp4)** (2 minutos e meio, 7 MB, com narração e legendas). Ele também baixa antes de abrir.
 
 Um app gratuito e de código aberto, o **aShell You**, faz o papel do computador: ele se liga ao próprio celular pelo Wi-Fi e roda os comandos. O Gato Fiscal já precisa estar instalado, e o celular conectado a uma rede Wi-Fi de confiança, como a de casa.
 
