@@ -36,9 +36,10 @@ Se você tem um computador com Windows, há outro caminho: o [programa pronto](#
 
 ### 4. Ligue o gato
 
-1. Abra o Gato Fiscal e permita as notificações.
-2. Toque em **Ativar na Acessibilidade**, ache o **Gato Fiscal** na lista (às vezes dentro de "Apps baixados") e ligue.
+1. Abra o Gato Fiscal. Na primeira vez, uma apresentação de cinco telas mostra como ele funciona e ajuda a ligá-lo. Para revê-la, toque em **Como funciona**.
+2. Na segunda tela, toque em **Abrir Acessibilidade**, ache o **Gato Fiscal** na lista (às vezes dentro de "Apps baixados") e ligue.
 3. Se o Android disser que a opção é restrita, volte ao Gato Fiscal, toque em **Abrir informações do app**, depois nos três pontinhos do canto de cima e em **Permitir configurações restritas**. Então repita o passo 2.
+4. Termine a apresentação e permita as notificações quando o celular perguntar.
 
 ### 5. Termine a configuração
 
@@ -101,7 +102,7 @@ Ele instala o Gato Fiscal, dá todas as permissões e liga o gato na Acessibilid
 
 O programa é um texto simples: para ver o que ele faz, clique nele com o botão direito e escolha Editar. Ele baixa o adb do site do Google e o apaga no fim.
 
-**Funcionou? Acabou aqui.** O tutorial dentro do app ensina o mesmo caminho feito à mão.
+**Funcionou? Acabou aqui.** O tutorial dentro do app ensina o caminho feito à mão e o caminho só pelo celular.
 
 ### C. Sem computador: só pelo celular
 
